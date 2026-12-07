@@ -1,7 +1,7 @@
 ---
 title: Contra
 year: 2022
-order: 2
+order: 4
 summary: Merges GitHub and GitLab contribution calendars into a single view.
 stack: [Vue, Nuxt, Express]
 repo: ahmetkorkmaz3/contra
