@@ -1,7 +1,7 @@
 ---
 title: Clipaste
 year: 2020
-order: 6
+order: 7
 summary: A cross-platform clipboard manager for macOS, Windows and Linux. Keeps the history of copied text.
 stack: [Electron, JavaScript]
 repo: ahmetkorkmaz3/clipaste
