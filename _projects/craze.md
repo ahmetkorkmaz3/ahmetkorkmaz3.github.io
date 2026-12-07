@@ -1,7 +1,7 @@
 ---
 title: Craze
 year: 2022
-order: 5
+order: 6
 summary: An open source desktop app that brings useful developer tools together in one place, on any platform.
 stack: [TypeScript, Desktop]
 repo: craze-app/craze

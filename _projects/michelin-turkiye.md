@@ -1,7 +1,7 @@
 ---
 title: MICHELIN Türkiye Map
 year: 2026
-order: 1
+order: 2
 summary: All 286 restaurants of the 2027 MICHELIN Guide Türkiye on one map, with search, a visited mark and a share image.
 stack: [TypeScript, Vite, Leaflet]
 repo: ahmetkorkmaz3/michelin-turkiye-harita

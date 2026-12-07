@@ -1,7 +1,7 @@
 ---
 title: Grand Budapest
 year: 2026
-order: 2
+order: 3
 summary: The Grand Budapest Hotel as a scroll-driven cross-section of the hotel. An elevator takes you through the film.
 stack: [TypeScript, Vite, GSAP]
 repo: ahmetkorkmaz3/grand-budapest
