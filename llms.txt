@@ -1,0 +1,53 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# Ahmet Korkmaz
+
+> Murat Ahmet Korkmaz (Ahmet Korkmaz) is a senior full stack developer at Moneo in Istanbul, Türkiye. He builds web applications and REST APIs with Laravel, Symfony, React and Next.js. This site has his experience, his side projects, his 3D prints and the tools he uses.
+
+## About
+
+- Name: Murat Ahmet Korkmaz. He uses the name Ahmet Korkmaz.
+- Role: Senior Software Developer at [Moneo](https://moneo.com.tr), since May 2021.
+- Location: Istanbul, Türkiye.
+- Education: Software Engineering, Karadeniz Technical University. He led the university Software Club.
+- Backend: Laravel, Symfony, PHP, REST APIs, Redis, Docker.
+- Frontend: React, Next.js, Vue, Nuxt, TypeScript.
+- Interests: clean code, automated tests, SOLID principles, domain-driven design, 3D printing.
+- Languages of the site: English. The old blog posts are in Turkish.
+
+## Experience
+
+- Moneo, Senior Software Developer (May 2021 to now): On the Karaca e-commerce platform, he re-planned the checkout and payment flows. He also does frontend and backend features, architecture, performance, CRM, CMS and SEO work. He is an informal team lead on critical issues. Before Karaca, he built REST APIs for Kitapyurdu and ConectoHub, with 100k+ daily users. He improved their SEO score by 40%.
+- Piple, Junior Software Developer (Jul 2020 to Jan 2021): He built a real-time chat application with Laravel and Vue.js.
+- Maxithings, Junior Software Developer (Jul 2019 to Dec 2019): He built the backend and the mobile UI of a live-streaming app with Symfony, Ionic, WebRTC and OpenVidu.
+
+## Pages
+
+- [Home]({{ '/' | absolute_url }}): About, experience and projects.
+- [Resume]({{ '/CV/Murat_Ahmet_Korkmaz_CV.pdf' | absolute_url }}): The full CV as a PDF.
+- [Uses]({{ '/uses/' | absolute_url }}): The hardware and tools he uses every day, on a photo of his desk.
+- [3D]({{ '/3d/' | absolute_url }}): Things he prints on his 3D printer, and models he designs.
+
+## Projects
+{% assign projects = site.projects | sort: 'order' %}{% for project in projects %}
+- [{{ project.title }}]({{ project.url | absolute_url }}): {{ project.summary }} Year: {{ project.year }}. Stack: {{ project.stack | join: ', ' }}. Code: https://github.com/{{ project.repo }}{% if project.demo %}. Demo: {{ project.demo }}{% endif %}{% endfor %}
+
+## 3D prints and models
+{% assign makes = site.makes | sort: 'date' | reverse %}{% for make in makes %}
+- [{{ make.title }}]({{ make.url | absolute_url }}): {{ make.content | split: '</p>' | first | strip_html | strip }} Designer: {{ make.designer }}.{% endfor %}
+
+## Contact
+
+- GitHub: https://github.com/ahmetkorkmaz3
+- LinkedIn: https://www.linkedin.com/in/muratahmetkorkmaz/
+- X: https://x.com/ahmetmkorkmaz
+- Email: muratahmetkorkmaz@hotmail.com
+
+## Optional
+
+- [Staj İşleri]({{ '/blog/2018/10/05/zorbuis/' | absolute_url }}): A 2018 blog post in Turkish about his internship.
+- [NASA Space Apps Challenge 2018 Ardından]({{ '/blog/2018/10/05/sapps18/' | absolute_url }}): A 2018 blog post in Turkish about the NASA Space Apps Challenge.
+- [OYK'18 Ardından]({{ '/blog/2018/10/05/oyk18-ardindan/' | absolute_url }}): A 2018 blog post in Turkish about the OYK 2018 camp.
+- [All repositories on GitHub](https://github.com/ahmetkorkmaz3?tab=repositories)
