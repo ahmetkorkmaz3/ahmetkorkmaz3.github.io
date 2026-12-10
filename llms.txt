@@ -28,11 +28,16 @@ permalink: /llms.txt
 - [Home]({{ '/' | absolute_url }}): About, experience and projects.
 - [Resume]({{ '/CV/Murat_Ahmet_Korkmaz_CV.pdf' | absolute_url }}): The full CV as a PDF.
 - [Uses]({{ '/uses/' | absolute_url }}): The hardware and tools he uses every day, on a photo of his desk.
+- [AI]({{ '/ai/' | absolute_url }}): Tools he builds for AI agents, such as MCP servers.
 - [3D]({{ '/3d/' | absolute_url }}): Things he prints on his 3D printer, and models he designs.
 
 ## Projects
 {% assign projects = site.projects | sort: 'order' %}{% for project in projects %}
 - [{{ project.title }}]({{ project.url | absolute_url }}): {{ project.summary }} Year: {{ project.year }}. Stack: {{ project.stack | join: ', ' }}. Code: https://github.com/{{ project.repo }}{% if project.demo %}. Demo: {{ project.demo }}{% endif %}{% endfor %}
+
+## AI work
+{% assign ai_items = site.ai | sort: 'order' %}{% for item in ai_items %}
+- [{{ item.title }}]({{ item.url | absolute_url }}): {{ item.summary }} Year: {{ item.year }}. Stack: {{ item.stack | join: ', ' }}. Code: https://github.com/{{ item.repo }}{% if item.npm %}. Package: https://www.npmjs.com/package/{{ item.npm }}{% endif %}{% endfor %}
 
 ## 3D prints and models
 {% assign makes = site.makes | sort: 'date' | reverse %}{% for make in makes %}

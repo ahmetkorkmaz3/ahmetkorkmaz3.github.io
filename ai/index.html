@@ -1,0 +1,21 @@
+---
+layout: default
+title: AI
+nav: ai
+description: AI tools by Ahmet Korkmaz, such as MCP servers for AI agents.
+summary: Tools I build for AI agents. Each MCP server is open source and on npm.
+---
+<article class="detail">
+  <header class="detail-head">
+    <h1>{{ page.title | escape }}</h1>
+    <p class="detail-summary">{{ page.summary }}</p>
+  </header>
+</article>
+
+<section id="mcp-servers" aria-label="MCP servers">
+  <h2 class="section-title">MCP servers</h2>
+  <ul class="entries">
+    {% assign servers = site.ai | where: 'kind', 'mcp' | sort: 'order' %}
+    {% for server in servers %}{% include project-entry.html project=server %}{% endfor %}
+  </ul>
+</section>

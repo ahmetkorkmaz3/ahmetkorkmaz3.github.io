@@ -15,6 +15,9 @@ collections:
   makes:
     output: true
     permalink: /3d/:name/
+  ai:
+    output: true
+    permalink: /ai/:name/
 defaults:
   - scope:
       path: ""
@@ -28,6 +31,12 @@ defaults:
     values:
       layout: make
       nav: 3d
+  - scope:
+      path: ""
+      type: ai
+    values:
+      layout: project
+      nav: ai
 exclude:
   - README.md
   - Gemfile
