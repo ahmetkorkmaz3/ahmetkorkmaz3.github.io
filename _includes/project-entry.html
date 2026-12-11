@@ -3,6 +3,7 @@
   <div>
     <h3><a href="{{ include.project.url | relative_url }}">{{ include.project.title | escape }}<span class="arrow">→</span></a></h3>
     <p>{{ include.project.summary }}</p>
+    {% if include.project.glama %}{% include glama-badge.html server=include.project.glama title=include.project.title %}{% endif %}
     {% if include.project.stars %}{% include stars.html repo=include.project.repo count=include.project.stars %}{% endif %}
     <ul class="chips">{% for item in include.project.stack %}<li>{{ item }}</li>{% endfor %}</ul>
   </div>

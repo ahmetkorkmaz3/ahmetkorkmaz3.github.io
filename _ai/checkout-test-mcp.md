@@ -7,6 +7,7 @@ summary: An MCP server that lets AI agents run end-to-end checkout and payment t
 stack: [TypeScript, MCP, Playwright]
 repo: ahmetkorkmaz3/checkout-test-mcp
 npm: checkout-test-mcp
+glama: ahmetkorkmaz3/checkout-test-mcp
 ---
 
 ## What it does

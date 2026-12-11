@@ -7,6 +7,7 @@ summary: A read-only MCP server for SEO audits by AI agents. It covers page sign
 stack: [TypeScript, MCP, Lighthouse]
 repo: ahmetkorkmaz3/seo-probe-mcp
 npm: seo-probe-mcp
+glama: ahmetkorkmaz3/seo-probe-mcp
 ---
 
 ## What it does

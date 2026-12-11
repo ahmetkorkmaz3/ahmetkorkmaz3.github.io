@@ -7,6 +7,7 @@ layout: default
     <p class="detail-meta">{{ page.year }}</p>
     <h1>{{ page.title | escape }}</h1>
     <p class="detail-summary">{{ page.summary }}</p>
+    {% if page.glama %}{% include glama-badge.html server=page.glama title=page.title %}{% endif %}
     {% if page.stars %}{% include stars.html repo=page.repo count=page.stars %}{% endif %}
     <ul class="chips">{% for item in page.stack %}<li>{{ item }}</li>{% endfor %}</ul>
     {% if page.repo or page.demo or page.npm %}

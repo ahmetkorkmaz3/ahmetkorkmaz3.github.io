@@ -114,6 +114,8 @@ section:last-of-type { margin-bottom: 64px; }
 .entry p { margin-top: 8px; font-size: 15px; }
 .stars { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 13px; color: var(--muted); }
 .stars svg { width: 14px; height: 14px; }
+.glama { display: block; width: max-content; margin-top: 10px; line-height: 0; }
+.glama img { height: 20px; width: auto; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .chips li {
