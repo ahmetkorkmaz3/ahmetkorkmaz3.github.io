@@ -6,6 +6,8 @@
 <body>
   <a class="skip" href="#content">Skip to content</a>
 
+  {% if page.url == '/' %}{% include recap-strip.html %}{% endif %}
+
   <div class="layout">
     {% include sidebar.html %}
 

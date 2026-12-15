@@ -335,3 +335,33 @@ a.use-inner:hover .use-name { color: var(--accent); }
   * { transition: none !important; }
   .desk-spot::after { animation: none; opacity: 0; }
 }
+
+/* ---------- Recap 2026 strip (home page) ---------- */
+.recap-strip {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 44px; padding: 10px 48px;
+  background: #07080d; color: #eef1f6;
+  border-bottom: 1px solid rgba(198, 255, 61, .25);
+  font: 500 14px/1.4 "JetBrains Mono", ui-monospace, Menlo, monospace;
+  position: relative; overflow: hidden;
+}
+.recap-strip::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(198, 255, 61, .12), transparent);
+  transform: translateX(-100%); animation: recap-sweep 4s cubic-bezier(.16, 1, .3, 1) infinite;
+}
+.recap-strip-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #c6ff3d; box-shadow: 0 0 10px #c6ff3d; }
+.recap-strip-tag { color: #c6ff3d; font-weight: 600; white-space: nowrap; }
+.recap-strip-text { color: rgba(238, 241, 246, .78); }
+.recap-strip-arrow { color: #c6ff3d; transition: transform .4s cubic-bezier(.16, 1, .3, 1); }
+.recap-strip:hover .recap-strip-text { color: #eef1f6; }
+.recap-strip:hover .recap-strip-arrow { transform: translateX(4px); }
+.recap-strip:focus-visible { outline: 2px solid #c6ff3d; outline-offset: -4px; border-radius: 0; }
+@keyframes recap-sweep { 0%, 30% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+@media (max-width: 1023px) { .recap-strip { padding: 10px 24px; } }
+@media (max-width: 600px) {
+  .recap-strip { padding: 10px 16px; gap: 10px; font-size: 13px; justify-content: flex-start; }
+  .recap-strip-long { display: none; }
+  .recap-strip-arrow { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .recap-strip::before { animation: none; } }
