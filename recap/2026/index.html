@@ -1,0 +1,257 @@
+---
+layout: null
+title: Recap 2026
+permalink: /recap/2026/
+summary: My 2026 in numbers. Commits, coding hours, closed tickets, side projects and AI sessions.
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recap 2026 · {{ site.title }}</title>
+<meta name="description" content="{{ page.summary }}">
+<meta name="author" content="Murat Ahmet Korkmaz">
+<meta name="theme-color" content="#07080d">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ahmet Korkmaz · Recap 2026">
+<meta property="og:description" content="{{ page.summary }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/img/recap/og-2026.png' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ahmet Korkmaz Recap 2026. Type of the year: Checkout architect. 6,823 commits, 329 tickets closed, 10,303 AI prompts, a 41-day streak.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ '/img/recap/og-2026.png' | absolute_url }}">
+<meta name="twitter:site" content="@ahmetmkorkmaz">
+<link rel="icon" href="{{ '/img/favicon.ico' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/recap.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#c-hero">Skip to content</a>
+
+<header class="bar">
+  <div class="segs" id="segs" aria-hidden="true"></div>
+  <div class="bar-row">
+    <a class="home" href="{{ '/' | relative_url }}" aria-label="Back to the home page">← ahmetkorkmaz3</a>
+    <span class="tag"><span id="pos">01</span>&nbsp;/&nbsp;<span id="tot">10</span></span>
+  </div>
+</header>
+
+<nav class="step" aria-label="Story">
+  <button type="button" id="up" aria-label="Previous chapter">↑</button>
+  <button type="button" id="down" aria-label="Next chapter">↓</button>
+</nav>
+
+<main id="story">
+
+<section class="ch hero" id="c-hero" aria-labelledby="t-hero">
+  <canvas id="city" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="mono k1 rv">Ahmet Korkmaz / year-end telemetry</p>
+    <h1 id="t-hero" class="mega rv"><span>20</span><span class="out">26</span></h1>
+    <p class="lead rv">349 days. 6,823 commits. 329 closed tickets. Each column behind this text is one day. Its height is that day's commit count.</p>
+    <p class="cue rv"><span class="m">Scroll, or use the arrow keys <span aria-hidden="true">↓</span></span><span class="t">Tap right for next, left to go back <span aria-hidden="true">→</span></span></p>
+  </div>
+</section>
+
+<section class="ch" id="c-total" aria-labelledby="t-total">
+  <div class="wrap split">
+    <div>
+      <p class="mono idx rv">01 / Total</p>
+      <h2 id="t-total" class="num xl rv" data-count="6823">6,823</h2>
+      <p class="h rv">commits this year.</p>
+    </div>
+    <ul class="stats rv">
+      <li><b data-count="269">269</b><span>active days</span></li>
+      <li><b data-count="41">41</b><span>day streak</span></li>
+      <li><b data-count="69">69</b><span>repositories</span></li>
+      <li><b>~20</b><span>commits a day</span></li>
+    </ul>
+  </div>
+  <p class="wrap src mono rv">Source: local git history. Non-merge commits with my own addresses.</p>
+</section>
+
+<section class="ch" id="c-months" aria-labelledby="t-months">
+  <div class="wrap">
+    <p class="mono idx rv">02 / Months</p>
+    <h2 id="t-months" class="h2 rv">August was the peak: <em>1,583</em> commits.</h2>
+    <p class="body rv">August 19 alone had 133 commits, the busiest day of the year. From January to August, the pace grew ten times.</p>
+    <div class="months rv" id="months" role="img" aria-label="Commits by month. The highest month is August, with 1,583."></div>
+  </div>
+</section>
+
+<section class="ch" id="c-hours" aria-labelledby="t-hours">
+  <div class="wrap split">
+    <div>
+      <p class="mono idx rv">03 / Hours</p>
+      <h2 id="t-hours" class="h2 rv">My best hour is <em>14:00</em>.</h2>
+      <p class="body rv">The nights were busy too: 378 commits between 00:00 and 05:00. Weekends added 1,063 more.</p>
+    </div>
+    <svg class="clock rv" id="clock" viewBox="-160 -160 320 320" role="img" aria-label="24-hour commit clock. The peak is 14:00, with 622 commits."></svg>
+  </div>
+</section>
+
+<section class="ch word" id="c-word" aria-labelledby="t-word">
+  <div class="wrap">
+    <p class="mono idx rv">04 / Word of the year</p>
+    <h2 id="t-word" class="giant rv">checkout</h2>
+    <p class="body rv">It appears 894 times in my commit messages. Next come cart (870), card (322) and product (291).</p>
+    <ul class="chips rv">
+      <li>feat <b>1,846</b></li><li>fix <b>1,277</b></li><li>docs <b>1,038</b></li><li>chore <b>349</b></li><li>test <b>144</b></li><li>refactor <b>143</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch" id="c-langs" aria-labelledby="t-langs">
+  <div class="wrap">
+    <p class="mono idx rv">05 / Languages</p>
+    <h2 id="t-langs" class="h2 rv">TypeScript is my main language.</h2>
+    <p class="body rv">By the number of changed files.</p>
+    <ol class="rank" id="langs"></ol>
+  </div>
+</section>
+
+<section class="ch" id="c-work" aria-labelledby="t-work">
+  <div class="wrap split">
+    <div>
+      <p class="mono idx rv">06 / Work</p>
+      <h2 id="t-work" class="num xl rv" data-count="329">329</h2>
+      <p class="h rv">tickets closed.</p>
+      <p class="body rv">Checkout, cart, payments and email templates on one side. SEO and page speed on the other.</p>
+    </div>
+    <ul class="stats rv">
+      <li><b data-count="2">2</b><span>client projects</span></li>
+      <li><b data-count="48">48</b><span>bugs fixed on the main project</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch" id="c-side" aria-labelledby="t-side">
+  <div class="wrap split">
+    <div>
+      <p class="mono idx rv">07 / Side projects</p>
+      <h2 id="t-side" class="h2 rv">After hours: <em>41</em> personal projects.</h2>
+      <p class="body rv">Apps, tools, maps and MCP servers. Some of them shipped to the public.</p>
+    </div>
+    <ul class="stats rv">
+      <li><b data-count="1373">1,373</b><span>commits</span></li>
+      <li><b>20%</b><span>of all commits</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch" id="c-ai" aria-labelledby="t-ai">
+  <div class="wrap split">
+    <div>
+      <p class="mono idx rv">08 / AI</p>
+      <h2 id="t-ai" class="h2 rv"><em>10,303</em> prompts to Claude Code.</h2>
+      <p class="body rv">My first prompt of the year was on January 21. September was the busiest month, with 1,873 prompts.</p>
+      <p class="src mono rv">2,158 sessions and about 1,530 hours of active work this year.</p>
+    </div>
+    <ul class="stats rv">
+      <li><b data-count="235">235</b><span>active days</span></li>
+      <li><b data-count="41">41</b><span>day streak</span></li>
+      <li><b data-count="162">162</b><span>prompts on Dec 5, the peak</span></li>
+      <li><b data-count="72">72</b><span>projects</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch" id="c-tokens" aria-labelledby="t-tokens">
+  <div class="wrap">
+    <p class="mono idx rv">09 / Tokens</p>
+    <h2 id="t-tokens" class="num xl rv">5.4B</h2>
+    <p class="h rv">tokens in 84 days of full logs.</p>
+    <div class="tok rv" role="img" aria-label="Token mix: 97.9 percent cache reads, 1.8 percent cache writes, 0.3 percent output.">
+      <i style="--w:97.9" class="t1"></i><i style="--w:1.82" class="t2"></i><i style="--w:.27" class="t3"></i>
+    </div>
+    <ul class="legend rv">
+      <li><span class="d t1"></span>Cache reads <b>5.57B</b></li>
+      <li><span class="d t2"></span>Cache writes <b>103.2M</b></li>
+      <li><span class="d t3"></span>Output <b>15.5M</b></li>
+      <li><span class="d"></span>Fresh input <b>173K</b></li>
+    </ul>
+    <ul class="stats three rv">
+      <li><b>98.2%</b><span>cache hit rate</span></li>
+      <li><b>~146</b><span>novels of text written by Claude</span></li>
+      <li><b>2.8M</b><span>tokens for each prompt</span></li>
+    </ul>
+    <p class="src mono rv">Full logs cover Jan 21 to Feb 16 and Oct 20 to Dec 15. The months between have prompt history only. Novel estimate: about 0.75 words a token, 80,000 words a novel.</p>
+  </div>
+</section>
+
+<section class="ch" id="c-sessions" aria-labelledby="t-sessions">
+  <div class="wrap split">
+    <div>
+      <p class="mono idx rv">10 / Sessions</p>
+      <h2 id="t-sessions" class="h2 rv">Most sessions are short. Some run all day.</h2>
+      <p class="body rv">2,158 sessions this year. The median session is 26 minutes of active work. The average is 43. The longest one ran for 26 hours. My busiest AI hours are 16:00 and 14:00, right inside my commit peak.</p>
+      <p class="src mono rv">Active time comes from prompt times. A gap over 30 minutes counts as a break.</p>
+    </div>
+    <div>
+      <ol class="rank hist" id="sess"></ol>
+      <ul class="stats rv">
+        <li><b>26m</b><span>median</span></li>
+        <li><b>26h</b><span>longest</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="c-tools" aria-labelledby="t-tools">
+  <div class="wrap split">
+    <div>
+      <p class="mono idx rv">11 / Tools</p>
+      <h2 id="t-tools" class="num xl rv" data-count="26309">26,309</h2>
+      <p class="h rv">tool calls in 84 days of full logs.</p>
+      <p class="body rv">About 13 for each prompt: shell, files, browser and 455 subagents.</p>
+      <div class="mix rv" role="img" aria-label="Model mix: Opus 5.5 90 percent, Fable 5.2 9.5 percent, Sonnet 5.5 under 1 percent.">
+        <p class="mono">Model mix and tool ranking, since Oct 20</p>
+        <div class="tok"><i style="--w:89.8" class="t1"></i><i style="--w:9.5" class="t2"></i><i style="--w:.7" class="t3"></i></div>
+        <ul class="legend"><li><span class="d t1"></span>Opus 5.5 <b>90%</b></li><li><span class="d t2"></span>Fable 5.2 <b>9.5%</b></li><li><span class="d t3"></span>Sonnet 5.5 <b>&lt;1%</b></li></ul>
+      </div>
+    </div>
+    <ol class="rank" id="tools"></ol>
+  </div>
+</section>
+
+<section class="ch" id="c-social" aria-labelledby="t-social">
+  <div class="wrap">
+    <p class="mono idx rv">12 / Community</p>
+    <h2 id="t-social" class="h2 rv">I shared and I showed up.</h2>
+    <p class="body rv">In October, I joined the first edition of LatentShift in Istanbul. I wrote 9 posts for X and LinkedIn.</p>
+    <ul class="chips rv">
+      <li>6 project launches</li><li>A new personal site</li><li>Notes on debugging</li><li>Notes on docs</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch end" id="c-end" aria-labelledby="t-end">
+  <div class="wrap">
+    <article class="card rv">
+      <p class="mono">Ahmet Korkmaz · 2026</p>
+      <h2 id="t-end">Type of the year: Checkout architect</h2>
+      <p>By day I built e-commerce payment flows. By night I shipped side projects.</p>
+      <dl>
+        <div><dt>Commits</dt><dd>6,823</dd></div>
+        <div><dt>Tickets closed</dt><dd>329</dd></div>
+        <div><dt>Peak month</dt><dd>August</dd></div>
+        <div><dt>Best hour</dt><dd>14:00</dd></div>
+        <div><dt>Longest streak</dt><dd>41 days</dd></div>
+        <div><dt>Word of the year</dt><dd>checkout</dd></div>
+      </dl>
+      <button class="share" id="share" type="button">Share the link</button>
+    </article>
+    <p class="src mono">Data: local git history, Jira, Claude Code prompt history and session logs, and my post calendar. As of December 15, 2026.</p>
+  </div>
+</section>
+
+</main>
+<script src="{{ '/assets/js/recap.js' | relative_url }}" defer></script>
+</body>
+</html>
