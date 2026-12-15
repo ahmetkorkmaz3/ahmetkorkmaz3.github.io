@@ -131,7 +131,7 @@ a { color: inherit; }
 .on .rank .tr i { transform: scaleX(var(--w)); }
 
 /* word */
-.word .giant { font: 700 clamp(64px, 17vw, 260px)/.85 var(--disp); letter-spacing: -.06em; margin: 0 0 24px -.04em; color: transparent; -webkit-text-stroke: 1.5px var(--ink); background: linear-gradient(90deg, var(--acc), var(--cy)) 0 0 / 0% 100% no-repeat; -webkit-background-clip: text; background-clip: text; transition: background-size 1.6s var(--ex) .2s; overflow-wrap: anywhere; }
+.word .giant { font: 700 clamp(56px, 17vw, 196px)/.85 var(--disp); white-space: nowrap; letter-spacing: -.06em; margin: 0 0 24px -.04em; color: transparent; -webkit-text-stroke: 1.5px var(--ink); background: linear-gradient(90deg, var(--acc), var(--cy)) 0 0 / 0% 100% no-repeat; -webkit-background-clip: text; background-clip: text; transition: background-size 1.6s var(--ex) .2s; }
 .word.on .giant { background-size: 100% 100%; -webkit-text-stroke-color: transparent; }
 .chips { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .chips li { font: 13px/1 var(--mono); padding: 11px 15px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink2); transition: border-color .4s var(--qt), color .4s var(--qt); }
