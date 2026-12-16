@@ -1,0 +1,16 @@
+{% comment %}
+  Cloudflare Web Analytics. It uses no cookies, so the site needs no cookie banner.
+  The token is public: it is in the page source of every site that uses the beacon.
+  Only the production build (GitHub Pages) loads it, so `jekyll serve` sends no visits.
+  The beacon waits for the load event: the first paint does not need it.
+{% endcomment %}{% if jekyll.environment == 'production' and site.cloudflare_analytics_token %}
+<script>
+window.addEventListener('load', function () {
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', '{"token": "{{ site.cloudflare_analytics_token }}"}');
+  document.head.appendChild(s);
+}, { once: true });
+</script>
+{% endif %}
