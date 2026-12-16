@@ -4,6 +4,8 @@ url: https://ahmetkorkmaz3.github.io
 baseurl: ""
 og_image: https://avatars.githubusercontent.com/u/29120746?v=4
 timezone: Europe/Istanbul
+# Cloudflare Web Analytics site token. The Michelin map uses the same one: both sites are on this host.
+cloudflare_analytics_token: 5034787199f647ffb95fca7c502d3ffb
 markdown: kramdown
 liquid:
   error_mode: strict

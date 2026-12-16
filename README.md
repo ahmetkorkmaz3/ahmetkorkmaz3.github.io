@@ -100,6 +100,14 @@ Başkasının çektiği bir fotoğrafı kullanırsan `credit` alanını doldur. 
 
 Kendi fotoğrafını kullanırsan `credit` alanını sil.
 
+## Ölçüm (Cloudflare Web Analytics)
+
+Yayındaki site Cloudflare Web Analytics scriptini yükler. Yerel önizlemede (`jekyll serve`) script yüklenmez. Kod `_includes/analytics.html` dosyasındadır. Token `_config.yml` içindeki `cloudflare_analytics_token` alanındadır.
+
+- Panel: dash.cloudflare.com → **Analytics & Logs → Web Analytics**.
+- Michelin haritası ile bu site aynı token ile ölçülür, çünkü iki site de `ahmetkorkmaz3.github.io` adresindedir. Panelde bir sitenin verisini görmek için yol (path) filtresini kullan.
+- Script çerez kullanmaz. Bu yüzden site çerez onayı istemez.
+
 ## Yerel önizleme
 
 1. Ruby 3.3 kur: `brew install ruby@3.3`
