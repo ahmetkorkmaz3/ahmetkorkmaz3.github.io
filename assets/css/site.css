@@ -356,6 +356,19 @@ a.use-inner:hover .use-name { color: var(--accent); }
   .entry .when br { display: none; }
   .entries:hover .entry:not(:hover) { opacity: 1; }
 }
+/* Phones: keep the six site links on one line. */
+@media (max-width: 480px) {
+  .topbar-inner { gap: 4px 32px; padding-top: 20px; padding-bottom: 8px; }
+  .topbar-nav { width: 100%; }
+  .nav ul, .topbar-nav ul { flex-wrap: nowrap; justify-content: space-between; gap: 0; max-width: 380px; }
+  .nav a, .topbar-nav a { letter-spacing: .04em; }
+  .topbar-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+}
+@media (max-width: 359px) {
+  .nav a, .topbar-nav a { font-size: 11px; }
+  .sidebar-foot { gap: 16px; }
+  .socials { gap: 0; }
+}
 /* Home page load: the sidebar lines and the first section rise in turn. */
 @media (prefers-reduced-motion: no-preference) {
   .home .sidebar > div > *, .home .sidebar-foot, .home .content > section:first-of-type {
