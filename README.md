@@ -108,6 +108,35 @@ Başkasının çektiği bir fotoğrafı kullanırsan `credit` alanını doldur. 
 
 Kendi fotoğrafını kullanırsan `credit` alanını sil.
 
+## Kitaplığa kitap ekle
+
+`/bookshelf/` sayfası `_data/books.yml` dosyasını okur. Raflar yukarıdan aşağıya, kitaplar soldan sağa sıralıdır.
+
+1. `_data/books.yml` dosyasını aç.
+2. Kitabı raftaki yerine ekle:
+
+```yaml
+      - { title: "Kitap Adı", author: "Yazar Adı", thickness: 1.8, bg: "#235a9f", fg: "#ffffff", accent: "#ffd05a" }
+```
+
+`title` ve `thickness` (sırt kalınlığı, cm) zorunludur. Diğer alanlar dosyanın başında yazar. Bir raf dolarsa sayfa o raftaki kitapları biraz inceltir.
+
+### Kapak çizimi ekle
+
+Kapaklar resim dosyası değildir, sayfa onları kodla çizer. Yeni bir kitap, sırt renklerinden sade bir kapak alır. Kitaba özel bir kapak için `assets/js/bookshelf/covers.js` dosyasına bir satır ekle. Dosyanın başı alanları açıklar. Hazır çizimler `art.js` dosyasındadır.
+
+### Okuduğun kitabı değiştir
+
+1. Eski kitabın satırından `reading: true` alanını sil.
+2. Yeni kitabın satırına `reading: true` ekle.
+3. Değişikliği commit et ve gönder.
+
+Okunan kitap, kapağı öne dönük olarak rafın üstünde durur. Raftaki yerinde sarı bir "Şu an okuyorum" kartı görünür.
+
+### Paylaşım görselini yenile
+
+Siteyi yerelde aç, sonra `scripts/build_bookshelf_og.sh` çalıştır.
+
 ## Ölçüm (Cloudflare Web Analytics)
 
 Yayındaki site Cloudflare Web Analytics scriptini yükler. Yerel önizlemede (`jekyll serve`) script yüklenmez. Kod `_includes/analytics.html` dosyasındadır. Token `_config.yml` içindeki `cloudflare_analytics_token` alanındadır.
@@ -126,4 +155,4 @@ Ruby 3.3 yolu PATH içinde olmalı: `export PATH="/opt/homebrew/opt/ruby@3.3/bin
 
 ## Test
 
-`scripts/test.sh` siteyi derler ve `_site/` klasörünü kontrol eder. Kırık linkleri de bulur.
+`scripts/test.sh` kitaplık testlerini çalıştırır (Node gerekir), siteyi derler ve `_site/` klasörünü kontrol eder. Kırık linkleri de bulur.

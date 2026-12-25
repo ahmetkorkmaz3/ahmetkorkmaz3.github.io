@@ -1,0 +1,96 @@
+---
+layout: null
+title: Kitaplık
+permalink: /bookshelf/
+summary: Evdeki kitaplığım, 3D olarak. Bir raf seç, kitabı eline al ve çevir.
+---
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page.title }} · {{ site.title }}</title>
+<meta name="description" content="{{ page.summary }}">
+<meta name="author" content="Murat Ahmet Korkmaz">
+<meta name="theme-color" content="#43636f">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ahmet Korkmaz · Kitaplık">
+<meta property="og:description" content="{{ page.summary }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/img/bookshelf/og.png' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mavi duvarın önünde, beş rafı kitap dolu beyaz bir kitaplık.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ '/img/bookshelf/og.png' | absolute_url }}">
+<meta name="twitter:site" content="@ahmetmkorkmaz">
+<link rel="icon" href="{{ '/img/favicon.ico' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Alegreya:wght@500;700&family=Oswald:wght@500&family=Josefin+Sans:wght@500;600&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/bookshelf.css' | relative_url }}">
+<script>
+  // The class turns the page into the 3D scene. Without it the page is a plain list of books.
+  try { if (document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('is-3d'); } catch (e) {}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+{% include analytics.html %}
+</head>
+<body data-view="room">
+<a class="home" href="{{ '/' | relative_url }}">← ahmetkorkmaz3</a>
+
+<header class="intro">
+  <h1>{{ page.title }}</h1>
+</header>
+
+<canvas class="only-3d" id="scene" tabindex="0" aria-label="3D kitaplık. Ok tuşlarıyla gez, Enter ile aç, Escape ile geri dön. Liste düğmesi tüm kitapları yazı olarak gösterir."></canvas>
+<div class="label only-3d" id="label" aria-hidden="true"></div>
+<button type="button" class="now only-3d" id="now" hidden>Şu an okuyorum</button>
+<p class="sr-only" id="say" aria-live="polite"></p>
+
+<div class="bar only-3d">
+  <div class="shelf-only">
+    <span id="where"></span>
+    <button type="button" id="up" aria-label="Üst raf">↑</button>
+    <button type="button" id="down" aria-label="Alt raf">↓</button>
+    <button type="button" id="out">Tüm kitaplık</button>
+  </div>
+  <button type="button" id="open-list" aria-expanded="false" aria-controls="list">Liste</button>
+</div>
+
+<section class="card only-3d" id="card" aria-labelledby="card-title">
+  <p class="tag" id="card-tag">Şu an okuyorum</p>
+  <h2 id="card-title"></h2>
+  <p class="by" id="card-author"></p>
+  <p class="note" id="card-note"></p>
+  <div class="row">
+    <button type="button" class="main" id="back">Rafa koy</button>
+    <button type="button" id="prev">Önceki</button>
+    <button type="button" id="next">Sonraki</button>
+  </div>
+</section>
+
+<main class="list" id="list" aria-label="Tüm kitaplar">
+  <button type="button" class="only-3d" id="close-list">Listeyi kapat</button>
+  {% assign number = 0 %}{% for shelf in site.data.books.shelves %}
+  <section>
+    <h2>{{ forloop.index }}. raf</h2>
+    <ol>
+      {% for item in shelf.items %}{% if item.pile %}{% assign group = item.pile %}{% else %}{% assign group = nil %}{% endif %}{% if group %}{% for book in group %}<li data-book="{{ number }}"><span class="name">{{ book.title | escape }}</span>{% if book.author %} <span class="by">{{ book.author | escape }}</span>{% endif %}{% if book.reading %} <em>Şu an okuyorum</em>{% endif %}</li>
+      {% assign number = number | plus: 1 %}{% endfor %}{% else %}<li data-book="{{ number }}"><span class="name">{{ item.title | escape }}</span>{% if item.author %} <span class="by">{{ item.author | escape }}</span>{% endif %}{% if item.reading %} <em>Şu an okuyorum</em>{% endif %}</li>
+      {% assign number = number | plus: 1 %}{% endif %}{% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+</main>
+
+<script type="application/json" id="books-data">{{ site.data.books | jsonify }}</script>
+<script type="module">
+  import('{{ '/assets/js/bookshelf/main.js' | relative_url }}').catch(function (error) {
+    console.error(error);
+    document.documentElement.classList.remove('is-3d');
+  });
+</script>
+</body>
+</html>

@@ -28,6 +28,7 @@ permalink: /llms.txt
 - [Home]({{ '/' | absolute_url }}): About, experience and projects.
 - [Resume]({{ '/CV/Murat_Ahmet_Korkmaz_CV.pdf' | absolute_url }}): The full CV as a PDF.
 - [Uses]({{ '/uses/' | absolute_url }}): The hardware and tools he uses every day, on a photo of his desk.
+- [Bookshelf]({{ '/bookshelf/' | absolute_url }}): The books on his shelf at home, in 3D and as a list. The page is in Turkish.
 - [AI]({{ '/ai/' | absolute_url }}): Tools he builds for AI agents, such as MCP servers.
 - [3D]({{ '/3d/' | absolute_url }}): Things he prints on his 3D printer, and models he designs.
 
