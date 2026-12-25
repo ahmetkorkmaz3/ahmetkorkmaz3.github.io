@@ -183,6 +183,7 @@ section:last-of-type { margin-bottom: 64px; }
 .tag-model { color: var(--accent); }
 /* Photos are transparent WebP files (scripts/prepare_photos.sh). The tile gives the background. */
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 40px; padding: 0; list-style: none; }
+@media (min-width: 768px) { .gallery:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .tile {
   position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden;
   border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
@@ -218,6 +219,20 @@ section:last-of-type { margin-bottom: 64px; }
   border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
 }
 .viewer .more { margin-top: 12px; }
+/* The model and its controls must fit on the screen together. */
+.viewer[data-seconds] model-viewer { max-height: 68vh; min-height: 280px; }
+.assembly { display: flex; align-items: center; gap: 16px; margin: 12px 0; }
+.assembly[hidden] { display: none; }
+.assembly .btn { flex: none; min-width: 132px; min-height: 44px; justify-content: center; font-family: inherit; background: var(--bg); cursor: pointer; }
+.assembly input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.part-label {
+  display: block; transform: translateY(-62%); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text);
+  font-size: 13px; line-height: 1.5; white-space: nowrap; pointer-events: none;
+  opacity: 0; transition: opacity .2s ease;
+}
+.part-label.is-below { transform: translateY(62%); }
+model-viewer[data-apart] .part-label { opacity: 1; }
+@media (max-width: 600px) { .part-label { padding: 2px 8px; font-size: 11px; } }
 
 /* ---------- Wide pages (Uses) ---------- */
 .topbar-inner, .wide-main { max-width: 1160px; margin: 0 auto; padding-left: 48px; padding-right: 48px; }

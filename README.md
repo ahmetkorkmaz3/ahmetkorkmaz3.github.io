@@ -49,6 +49,10 @@ download: /assets/3d/cable-organizer/model.stl     # isteğe bağlı, indirme li
 camera_orbit: 0deg 65deg auto                      # isteğe bağlı, görüntüleyicinin ilk açısı
 video: /assets/3d/cable-organizer/video.mp4        # isteğe bağlı, galerinin ilk karesi
 video_poster: /assets/3d/cable-organizer/video-poster.jpg
+videos:             # isteğe bağlı, birden çok video için
+  - file: /assets/3d/cable-organizer/video-2.mp4
+    poster: /assets/3d/cable-organizer/video-2-poster.jpg
+    label: the cable clip
 ---
 Notlar (Markdown).
 ```
@@ -71,6 +75,10 @@ ffmpeg -ss 0.5 -i assets/3d/<slug>/video.mp4 -frames:v 1 -q:v 4 assets/3d/<slug>
 `python3 scripts/stl_to_glb.py model.stl assets/3d/<slug>/model.glb`
 
 Dosyayı 10 MB altında tut.
+
+### Çok parçalı model
+
+`assembly` alanı görüntüleyiciye "Take apart" düğmesi, kaydırıcı ve parça etiketleri ekler. GLB dosyasında parçaları ayıran tek bir animasyon olmalı. Örnek: `_makes/monitor-phone-mount.md`. Bu modelin GLB dosyasını ve STL paketini `scripts/build_phone_mount.py` üretir.
 
 ## Uses sayfasına cihaz ekle
 

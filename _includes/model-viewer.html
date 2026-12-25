@@ -1,7 +1,19 @@
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
-<div class="viewer">
-  <model-viewer src="{{ include.src | relative_url }}"{% if include.poster %} poster="{{ include.poster | relative_url }}"{% endif %} alt="3D model of {{ include.alt | escape }}"{% if include.orbit %} camera-orbit="{{ include.orbit }}"{% endif %} shadow-intensity="1" camera-controls auto-rotate></model-viewer>
+{% assign assembly = include.assembly %}
+<div class="viewer"{% if assembly %} data-seconds="{{ assembly.seconds }}" data-distance="{{ assembly.distance | join: ' ' }}" data-target="{{ assembly.target | join: ' ' }}"{% endif %}>
+  <model-viewer src="{{ include.src | relative_url }}"{% if include.poster %} poster="{{ include.poster | relative_url }}"{% endif %} alt="3D model of {{ include.alt | escape }}"{% if include.orbit %} camera-orbit="{{ include.orbit }}"{% endif %}{% if assembly %} camera-target="0m 0m 0m" min-camera-orbit="auto auto 0.12m" max-camera-orbit="auto auto 0.7m"{% endif %} shadow-intensity="1" camera-controls auto-rotate>
+    {% for part in assembly.parts %}<span class="part-label{% if part.below %} is-below{% endif %}" slot="hotspot-{{ forloop.index }}" data-position="{{ part.position }}">{{ part.name | escape }}</span>
+    {% endfor %}
+  </model-viewer>
+  {% if assembly %}
+  {% comment %} assembly.js shows the controls when the model is ready. {% endcomment %}
+  <div class="assembly" hidden>
+    <button class="btn" type="button">Take apart</button>
+    <input type="range" min="0" max="1000" value="0" aria-label="Distance between the parts">
+  </div>
+  <script src="{{ '/assets/js/assembly.js' | relative_url }}" defer></script>
+  {% endif %}
   {% assign file = include.download | default: include.src %}
   {% assign file_type = file | split: '.' | last | downcase %}
-  <a class="more" href="{{ file | relative_url }}" download>Download .{{ file_type }}</a>
+  <a class="more" href="{{ file | relative_url }}" download>Download {% if file_type == 'zip' %}the STL files (.zip){% else %}.{{ file_type }}{% endif %}</a>
 </div>
