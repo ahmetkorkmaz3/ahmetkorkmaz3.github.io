@@ -14,7 +14,7 @@ summary: The hardware and tools I use every day.
   <img src="{{ '/img/uses/desk-2400.jpg' | relative_url }}" srcset="{{ '/img/uses/desk-1200.jpg' | relative_url }} 1200w, {{ '/img/uses/desk-2400.jpg' | relative_url }} 2400w" sizes="(max-width: 1200px) 100vw, 1200px" width="2400" height="1350" alt="My desk: a laptop on a stand, a monitor on an arm, a tablet, a phone on a charger, earbuds, a keyboard and a trackpad.">
   {% for group in site.data.uses %}{% for item in group.items %}{% if item.spot %}
   {% assign card_id = item.name | slugify | prepend: 'use-' %}
-  <button type="button" class="desk-spot" style="--x: {{ item.spot.x }}%; --y: {{ item.spot.y }}%;" data-card="{{ card_id }}"{% if item.spot.y < 30 %} data-below{% endif %}{% if item.spot.x < 20 %} data-align="start"{% elsif item.spot.x > 80 %} data-align="end"{% endif %}>
+  <button type="button" class="desk-spot" style="--x: {{ item.spot.x }}%; --y: {{ item.spot.y }}%;" data-card="{{ card_id }}"{% if item.spot.y < 30 %} data-below{% endif %}{% if item.spot.x < 20 %} data-align="start"{% elsif item.spot.x > 75 %} data-align="end"{% endif %}>
     <span class="desk-tip"><strong>{{ item.name | escape }}</strong>{% unless item.kind == item.name %} <span>{{ item.kind | escape }}</span>{% endunless %}{% if item.note %} <em>{{ item.note | escape }}</em>{% endif %}</span>
   </button>
   {% endif %}{% endfor %}{% endfor %}
