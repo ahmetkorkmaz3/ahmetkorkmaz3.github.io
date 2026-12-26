@@ -55,3 +55,17 @@ export function placeBooks(books) {
   }
   return books;
 }
+
+// The next two functions are for an upright screen. top, bottom, bar, width and height are pixels.
+// high is the height of the view in centimetres at the distance of the books.
+
+// An open book fills the space between the page link (top) and the card (bottom).
+// up is the distance from the middle of the view to the middle of the book.
+export function heldOnPhone(b, top, bottom, width, height) {
+  const space = Math.max(bottom - top, height * .2); // a long card must not make the book vanish
+  const high = Math.max(b.h * height / (space * .88), b.d * height / (width * .62)); // .88 keeps space for the near edge of a turned book
+  return { high, up: (.5 - (top + bottom) / 2 / height) * high };
+}
+
+// The distance from the board to the middle of the view. The board stays above the buttons (bar).
+export const shelfLift = (bar, height, high) => Math.min(13, ((bar - 10) / height - .5) * high);

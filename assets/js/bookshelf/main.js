@@ -1,6 +1,6 @@
 // Views, input and addresses of the /bookshelf/ page.
 import { Raycaster, Vector2, Vector3, Quaternion, Euler, Plane, MathUtils } from 'three';
-import { SHELF, boardY, readBooks, placeBooks } from './layout.js';
+import { SHELF, boardY, readBooks, placeBooks, heldOnPhone, shelfLift } from './layout.js';
 import { loadFonts } from './textures.js';
 import { buildScene } from './scene.js';
 
@@ -30,20 +30,30 @@ function shelfDistance() {
 }
 const panLimit = () => Math.max(0, SHELF.width / 2 + 2 - shelfDistance() * TAN * aspect() / 2);
 const limitPan = x => clamp(x, -panLimit(), panLimit());
-const bookDistance = b => Math.max(b.h / ((upright() ? .48 : .66) * TAN), b.d / ((upright() ? .62 : .34) * TAN * aspect()));
+// The place of an open book: its distance from the camera, and how far it is from the middle of the view.
+function held(b) {
+  if (upright()) { const { high, up } = heldOnPhone(b, edge.home, edge.card, innerWidth, innerHeight); return { d: high / TAN, x: 0, y: up }; }
+  const d = Math.max(b.h / (.66 * TAN), b.d / (.34 * TAN * aspect()));
+  return { d, x: -d * TAN * aspect() * .2, y: 0 };
+}
 
 const topRoom = Math.max(0, ...books.filter(b => b.reading).map(b => b.h + 2)); // space for the book on top of the shelf
-let introEnd = 0; // lower edge of the title block in pixels
+const edge = { intro: 0, home: 0, card: 0, bar: 0 }; // in pixels: lower edge of the title and the page link, upper edge of the card and the shelf buttons
+function measure() {
+  const box = selector => document.querySelector(selector).getBoundingClientRect();
+  edge.intro = box('.intro').bottom; edge.home = box('.home').bottom; edge.card = box('.card').top; edge.bar = box('.shelf-only').top;
+}
 function goal(v) {
   if (state.view === 'room') {
     if (upright()) { // the shelf stands below the title
-      const free = Math.max(.4, 1 - (introEnd + 16) / innerHeight), d = Math.max((SHELF.height + topRoom + 10) / free / TAN, 72 / (TAN * aspect()));
+      const free = Math.max(.4, 1 - (edge.intro + 16) / innerHeight), d = Math.max((SHELF.height + topRoom + 10) / free / TAN, 72 / (TAN * aspect()));
       return v.set(0, d * TAN / 2 - 10, d);
     }
     const d = (SHELF.height + topRoom + 16) / TAN;
     return v.set(-d * TAN * aspect() * .15, d * TAN / 2 - 9, d);
   }
-  return v.set(state.pan, boardY(state.shelf) + (upright() ? 13 : 14.5), state.view === 'shelf' ? shelfDistance() : bookDistance(state.open) + 42);
+  const lift = upright() ? shelfLift(edge.bar, innerHeight, (shelfDistance() + FRONT - SHELF.spineZ) * TAN) : 14.5;
+  return v.set(state.pan, boardY(state.shelf) + lift, state.view === 'shelf' ? shelfDistance() : held(state.open).d + 42);
 }
 function travel(seconds) { cam.from.copy(cam.now); cam.t = 0; cam.seconds = calm.matches ? .01 : seconds; }
 
@@ -74,6 +84,7 @@ function toBook(b) {
   for (const [id, text] of [['card-author', b.author], ['card-note', b.note]]) { $(id).textContent = text; $(id).hidden = !text; }
   $('card-tag').hidden = !b.reading;
   $('prev').disabled = b.index === 0; $('next').disabled = b.index === books.length - 1;
+  measure(); // the height of the card changes with the text
   setView('book', .9);
   $('say').textContent = spoken(b);
 }
@@ -262,6 +273,7 @@ $('next').onclick = () => openBook(books[state.open.index + 1]);
 const want = new Vector3(), sway = new Vector2(), turn = new Quaternion(), angles = new Euler();
 let last = performance.now(), resized = true;
 addEventListener('resize', () => { resized = true; });
+document.fonts.ready.then(() => { resized = true; }); // a late web font changes the height of the card
 
 function moveBook(b, dt, speed) {
   const opened = b === state.open, target = opened ? 1 : 0, lift = b === state.hover ? 1 : 0;
@@ -279,8 +291,8 @@ function moveBook(b, dt, speed) {
   b.mesh.position.z += slide * (b.d + 2);
   if (fly) {
     if (opened) {
-      const d = bookDistance(b), high = d * TAN;
-      b.held = (b.held || new Vector3()).set(want.x - (upright() ? 0 : high * aspect() * .2), want.y + (upright() ? high * .19 : 0), FRONT + want.z - d);
+      const { d, x, y } = held(b);
+      b.held = (b.held || new Vector3()).set(want.x + x, want.y + y, FRONT + want.z - d);
     }
     turn.setFromEuler(angles.set(b.pitch, -Math.PI / 2 + .42 + b.yaw, 0));
     b.mesh.position.lerp(b.held, fly); b.mesh.quaternion.slerp(turn, fly);
@@ -299,7 +311,7 @@ function frame(now) {
   if (resized) {
     renderer.setSize(innerWidth, innerHeight, false);
     camera.aspect = aspect(); camera.updateProjectionMatrix();
-    introEnd = document.querySelector('.intro').getBoundingClientRect().bottom;
+    measure();
     state.pan = limitPan(state.pan); resized = false;
   }
 
@@ -328,7 +340,7 @@ function frame(now) {
   placeLabel(); placeNow();
   requestAnimationFrame(frame);
 }
-introEnd = document.querySelector('.intro').getBoundingClientRect().bottom;
+measure();
 goal(cam.now); goal(want);
 followAddress();
 requestAnimationFrame(frame);

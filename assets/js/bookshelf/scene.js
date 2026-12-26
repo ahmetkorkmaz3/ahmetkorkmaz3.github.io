@@ -118,6 +118,10 @@ export function buildScene(canvas, books) {
   // A dark sheet between the open book and the shelf.
   const veil = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshBasicMaterial({ color: '#1b2e36', transparent: true, opacity: 0, depthWrite: false }));
   veil.visible = false; scene.add(veil);
+  // The floor comes out in front of that sheet, so it has its own sheet. Both use one material.
+  const floorVeil = new THREE.Mesh(new THREE.PlaneGeometry(1600, 600), veil.material);
+  floorVeil.rotation.x = -Math.PI / 2; floorVeil.position.set(0, .3, SHELF.depth / 2 + 18 + 300);
+  scene.add(floorVeil);
 
   const setUv = (b, values) => { const uv = b.mesh.geometry.attributes.uv; uv.array.set(values, 0); uv.needsUpdate = true; };
   function showCover(b) {

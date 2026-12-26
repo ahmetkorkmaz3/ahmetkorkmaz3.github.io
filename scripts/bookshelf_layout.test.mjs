@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { SHELF, boardY, readBooks, placeBooks } from '../assets/js/bookshelf/layout.js';
+import { SHELF, boardY, readBooks, placeBooks, heldOnPhone, shelfLift } from '../assets/js/bookshelf/layout.js';
 import { COVERS } from '../assets/js/bookshelf/covers.js';
 import { ART } from '../assets/js/bookshelf/art.js';
 
@@ -40,6 +40,25 @@ test('a pile stands on its board with the first item on top', () => {
   assert.ok(a.y > b.y);
   assert.ok(Math.abs(b.y - b.t / 2 - boardY(0)) < 1e-6);
   assert.ok(c.x - c.t / 2 >= b.x + b.h / 2);
+});
+
+test('on a phone each open book stays between the page link and the card', () => {
+  for (const [width, height, top, bottom] of [[320, 568, 64, 340], [375, 667, 64, 490], [390, 844, 64, 668], [768, 1024, 64, 850]]) {
+    for (const b of realBooks()) {
+      const { high, up } = heldOnPhone(b, top, bottom, width, height), px = height / high;
+      const middle = height / 2 - up * px, half = b.h * px / 2;
+      assert.ok(middle - half >= top && middle + half <= bottom, `${b.title} at ${width}x${height}`);
+      assert.ok(b.d * px <= width * .62 + 1e-6, `${b.title} is not too wide at ${width}x${height}`);
+    }
+  }
+});
+
+test('on a phone the board stays above the shelf buttons', () => {
+  for (const [height, bar] of [[568, 500], [667, 599], [844, 776]]) {
+    const high = 33, lift = shelfLift(bar, height, high);
+    assert.ok(height / 2 + lift * height / high <= bar, `${height}`);
+    assert.ok(lift <= 13);
+  }
 });
 
 const realBooks = () => readBooks(JSON.parse(execFileSync('ruby', ['-ryaml', '-rjson', '-e', 'puts JSON.generate(YAML.load(File.read(ARGV[0], encoding: "UTF-8")))', '_data/books.yml'], { encoding: 'utf8' })));
